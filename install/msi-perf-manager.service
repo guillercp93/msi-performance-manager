@@ -1,0 +1,27 @@
+[Unit]
+Description=MSI Performance Manager — Hardware profile control daemon
+Documentation=https://github.com/gentleman-programming/msi-performance-manager
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=io.github.msi-perf-manager
+ExecStart=/usr/bin/msi-performance-manager
+Restart=on-failure
+RestartSec=5
+
+# Security hardening
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=~CAP_SYS_ADMIN
+SystemCallFilter=@system-service
+
+# The daemon writes config to ~/.config/msi-performance-manager/
+# ReadWritePaths must be configured per-user if running as a user service.
+# For system-wide install, bind-mount or adjust as needed.
+ReadWritePaths=%h/.config/msi-performance-manager
+
+[Install]
+WantedBy=default.target

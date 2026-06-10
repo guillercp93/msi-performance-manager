@@ -1,0 +1,35 @@
+# Default MSI Performance Manager configuration
+# Path: ~/.config/msi-performance-manager/defaults.toml
+#
+# Permissions: directory 0700, file 0600
+
+# Default profile activated on first launch
+default_profile = "Balanced"
+
+# Config file path constant used by the application
+# The daemon reads config from this location
+config_dir = "msi-performance-manager"
+
+[[profiles]]
+name = "Balanced"
+cpu_governor = "powersave"
+cpu_epp = "balance_power"
+gpu_power_limit = 100
+fan_mode = "auto"
+cooler_boost = false
+
+[[profiles]]
+name = "Performance"
+cpu_governor = "performance"
+cpu_epp = "performance"
+gpu_power_limit = 150
+fan_mode = "basic"
+cooler_boost = false
+
+[[profiles]]
+name = "Silent"
+cpu_governor = "powersave"
+cpu_epp = "power"
+gpu_power_limit = 60
+fan_mode = "silent"
+cooler_boost = false

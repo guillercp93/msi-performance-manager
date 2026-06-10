@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+
+  <!-- ================================================================ -->
+  <!-- MSI Performance Manager — Polkit Policy                          -->
+  <!-- ================================================================ -->
+  <!--                                                                  -->
+  <!-- Install to: /usr/share/polkit-1/actions/                        -->
+  <!--                                                                  -->
+  <!-- Each privileged hardware operation has its own action ID with    -->
+  <!-- granular authorisation levels:                                   -->
+  <!--                                                                  -->
+  <!--   auth_self_keep   — user authorised once per session            -->
+  <!--   auth_self        — user prompted each time                     -->
+  <!--   no               — always allowed (read-only)                  -->
+  <!--                                                                  -->
+  <!-- Writes use auth_self_keep to avoid prompting on every toggle     -->
+  <!-- while still requiring authorisation at least once per session.   -->
+  <!-- ================================================================ -->
+
+  <vendor>MSI Performance Manager</vendor>
+  <vendor_url>https://github.com/gentleman-programming/msi-performance-manager</vendor_url>
+  <icon_name>utilities-system-monitor</icon_name>
+
+  <!-- ---------------------------------------------------------------- -->
+  <!-- Action: Set CPU Scaling Governor                                 -->
+  <!-- ---------------------------------------------------------------- -->
+  <action id="io.github.msi-perf-manager.set-cpu-governor">
+    <description>Set CPU scaling governor</description>
+    <description xml:lang="es">Establecer el gobernador de escalado de la CPU</description>
+    <message>Authentication is required to change the CPU scaling governor</message>
+    <message xml:lang="es">Se requiere autenticación para cambiar el gobernador de escalado de la CPU</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_self_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/pkexec</annotate>
+  </action>
+
+  <!-- ---------------------------------------------------------------- -->
+  <!-- Action: Set Fan Mode                                             -->
+  <!-- ---------------------------------------------------------------- -->
+  <action id="io.github.msi-perf-manager.set-fan-mode">
+    <description>Set EC fan operation mode</description>
+    <description xml:lang="es">Establecer el modo de funcionamiento del ventilador EC</description>
+    <message>Authentication is required to change the fan mode</message>
+    <message xml:lang="es">Se requiere autenticación para cambiar el modo del ventilador</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_self_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/pkexec</annotate>
+  </action>
+
+  <!-- ---------------------------------------------------------------- -->
+  <!-- Action: Set Cooler Boost                                         -->
+  <!-- ---------------------------------------------------------------- -->
+  <action id="io.github.msi-perf-manager.set-cooler-boost">
+    <description>Toggle Cooler Boost mode</description>
+    <description xml:lang="es">Activar o desactivar el modo Cooler Boost</description>
+    <message>Authentication is required to toggle Cooler Boost</message>
+    <message xml:lang="es">Se requiere autenticación para cambiar el modo Cooler Boost</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_self_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/pkexec</annotate>
+  </action>
+
+  <!-- ---------------------------------------------------------------- -->
+  <!-- Action: Set Shift Mode                                           -->
+  <!-- ---------------------------------------------------------------- -->
+  <action id="io.github.msi-perf-manager.set-shift-mode">
+    <description>Set performance shift mode (ECO/Comfort/Sport/Turbo)</description>
+    <description xml:lang="es">Establecer el modo de rendimiento (ECO/Comfort/Sport/Turbo)</description>
+    <message>Authentication is required to change the performance shift mode</message>
+    <message xml:lang="es">Se requiere autenticación para cambiar el modo de rendimiento</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_self_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/pkexec</annotate>
+  </action>
+
+  <!-- ---------------------------------------------------------------- -->
+  <!-- Action: Set GPU Power Limit                                      -->
+  <!-- ---------------------------------------------------------------- -->
+  <action id="io.github.msi-perf-manager.set-gpu-power-limit">
+    <description>Set GPU power limit</description>
+    <description xml:lang="es">Establecer el límite de potencia de la GPU</description>
+    <message>Authentication is required to change the GPU power limit</message>
+    <message xml:lang="es">Se requiere autenticación para cambiar el límite de potencia de la GPU</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_self_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/pkexec</annotate>
+  </action>
+
+</policyconfig>
